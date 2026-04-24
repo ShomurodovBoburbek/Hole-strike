@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* Colorful nature vibe */
+    background: linear-gradient(135deg, #113824 0%, #2f693e 40%, #5ba862 80%, #9dd68c 100%);
+    background-size: cover;
+    font-family: 'Outfit', sans-serif;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+#ui-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+#level-display {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(31, 40, 51, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(102, 252, 241, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(102, 252, 241, 0.1);
+}
+
+#scoreboard {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.player-score {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: rgba(31, 40, 51, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.active-turn {
+    box-shadow: 0 0 20px currentColor; /* Dynamic glow */
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.instructions {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.3rem; 
+    font-weight: 700;
+    line-height: 1.5;
+    pointer-events: none;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+#level-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(11, 12, 16, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+}
+
+#level-overlay.active {
+    opacity: 1;
+}
+
+#transition-text {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 20px #66fcf1, 0 0 40px #66fcf1;
+    transform: scale(0.8);
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#level-overlay.active #transition-text {
+    transform: scale(1);
+}
+
+/* Start screen */
+#start-screen {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(11, 12, 16, 0.98);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    z-index: 20; color: #fff;
+    pointer-events: auto; /* Clickable */
+}
+
+#start-screen h1 {
+    font-size: 5rem;
+    text-shadow: 0 0 30px #66fcf1;
+    margin-bottom: 5px;
+}
+
+#start-screen p {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 40px;
+}
+
+.player-select-btns {
+    display: flex;
+    gap: 20px;
+}
+
+.player-select-btns button {
+    background: rgba(102, 252, 241, 0.1);
+    border: 2px solid #66fcf1;
+    color: #fff;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: 'Outfit', sans-serif;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(102, 252, 241, 0.2);
+}
+
+.player-select-btns button:hover {
+    background: #66fcf1;
+    color: #0b0c10;
+    box-shadow: 0 0 25px #66fcf1;
+    transform: translateY(-5px);
+}
